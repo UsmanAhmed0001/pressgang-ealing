@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence, animate, type MotionValue } from 'framer-motion'
 import { Leaf, CheckCircle, Star, ArrowRight, Truck, Shield, Clock, Phone, Sparkles, Award, MapPin, Mail, ChevronDown, Package, Calendar, Gift } from 'lucide-react'
 
