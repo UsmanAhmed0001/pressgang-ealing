@@ -50,6 +50,7 @@ export const viewport: Viewport = {
   themeColor: "#0A1628",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1, // Helps prevent accidental zooming on mobile
 };
 
 export default function RootLayout({
@@ -59,7 +60,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB">
-      <body className="antialiased">{children}</body>
+      {/* Added overflow-x-hidden to absolutely prevent horizontal bleed */}
+      <body className="antialiased overflow-x-hidden">{children}</body>
     </html>
   );
 }
