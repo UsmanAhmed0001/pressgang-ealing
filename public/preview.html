@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Press Gang Ealing — Premium Dry Cleaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;background:#fff}
+a{text-decoration:none;color:inherit}
+:root{
+  --navy:#0A1628;--nmid:#1E3A5F;--gold:#C8A96E;--gdk:#b89357;
+  --off:#F9F7F4;--serif:'Cormorant Garamond',Georgia,serif;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes f1{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes f2{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+@keyframes f3{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(.8deg)}}
+@keyframes blobA{0%,100%{transform:translateY(0) translateX(0);opacity:.45}50%{transform:translateY(-22px) translateX(10px);opacity:.72}}
+@keyframes sCW{to{transform:rotate(360deg)}}
+@keyframes sCCW{to{transform:rotate(-360deg)}}
+@keyframes pFill{from{width:0}to{width:65%}}
+@keyframes blnk{0%,100%{opacity:1}50%{opacity:.25}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* Ticker */
+.ticker-wrap{background:#C8A96E;overflow:hidden;padding:9px 0;position:sticky;top:0;z-index:60}
+.ticker-inner{display:flex;white-space:nowrap;animation:ticker 28s linear infinite;font-size:12px;font-weight:600;color:#fff;letter-spacing:.04em}
+
+/* Navbar */
+.site-nav{position:sticky;top:36px;z-index:50;transition:all .4s ease;height:68px;display:flex;align-items:center}
+.site-nav.sc{background:rgba(255,255,255,.96);backdrop-filter:blur(20px);box-shadow:0 1px 32px rgba(10,22,40,.1);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-i{max-width:1280px;margin:0 auto;padding:0 32px;width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo-t{font-family:var(--serif);font-size:20px;font-weight:600;color:#fff;transition:color .3s}
+.site-nav.sc .logo-t{color:#0A1628}
+.nlink{font-size:14px;font-weight:500;color:rgba(255,255,255,.75);transition:color .2s;letter-spacing:.02em}
+.site-nav.sc .nlink{color:#6b7280}.nlink:hover{color:#C8A96E!important}
+.nphone{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);transition:color .2s}
+.site-nav.sc .nphone{color:#9ca3af}.nphone:hover{color:#C8A96E!important}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:'DM Sans',sans-serif;font-weight:600;border:none;cursor:pointer;transition:all .3s;letter-spacing:.01em}
+.bg{background:#C8A96E;color:#fff;padding:10px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(200,169,110,.25);font-size:13px}
+.bg:hover{background:#b89357;transform:translateY(-1px);box-shadow:0 12px 32px rgba(200,169,110,.4)}
+.bgl{background:#C8A96E;color:#fff;padding:14px 32px;border-radius:14px;font-size:14px;box-shadow:0 8px 20px rgba(200,169,110,.25)}
+.bgl:hover{background:#b89357;transform:translateY(-2px);box-shadow:0 16px 40px rgba(200,169,110,.4)}
+.bgh{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.1);padding:14px 32px;border-radius:14px;font-size:14px;backdrop-filter:blur(8px)}
+.bgh:hover{background:rgba(255,255,255,.1)}
+.bgn{background:#0A1628;color:#fff;padding:14px 32px;border-radius:14px;font-size:14px;box-shadow:0 8px 20px rgba(10,22,40,.2)}
+.bgn:hover{background:#1E3A5F;transform:translateY(-2px)}
+
+/* Mobile menu */
+.mob-menu{display:none;position:fixed;inset:0;z-index:45;background:#0A1628;padding:120px 36px 60px;flex-direction:column;gap:32px}
+.mob-menu.open{display:flex}
+.mob-link{font-family:var(--serif);font-size:36px;font-weight:300;color:rgba(255,255,255,.8);}
+.mob-link:hover{color:#C8A96E}
+.mob-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:6px}
+
+/* Service cards */
+.svc{background:#F9F7F4;border:1px solid #e5e7eb;border-radius:24px;padding:28px;position:relative;overflow:hidden;cursor:default;transition:all .45s cubic-bezier(.22,1,.36,1)}
+.svc:hover{background:#fff;border-color:#d1d5db;transform:translateY(-8px);box-shadow:0 20px 56px rgba(0,0,0,.09)}
+.abar{position:absolute;bottom:0;left:28px;right:28px;height:2px;border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.svc:hover .abar{transform:scaleX(1)}
+.bcta{opacity:0;transition:opacity .3s}.svc:hover .bcta{opacity:1}
+.sico{transition:transform .4s cubic-bezier(.22,1,.36,1)}.svc:hover .sico{transform:scale(1.1)}
+
+/* Step cards */
+.stpc{background:#fff;border:1px solid #f3f4f6;border-radius:28px;padding:32px;position:relative;overflow:hidden;cursor:default;box-shadow:0 4px 32px rgba(0,0,0,.05);transition:all .5s cubic-bezier(.22,1,.36,1)}
+.stpc:hover{transform:translateY(-6px);box-shadow:0 12px 48px rgba(0,0,0,.1)}
+.sbar{position:absolute;bottom:0;left:32px;right:32px;height:2px;border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.stpc:hover .sbar{transform:scaleX(1)}
+
+/* Trust cards */
+.trc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px;text-align:center;cursor:default;transition:all .3s}
+.trc:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13)}
+.tico{transition:transform .3s}.trc:hover .tico{transform:scale(1.12)}
+
+/* Testimonial cards */
+.tsc{background:#fff;border:1px solid #f3f4f6;border-radius:28px;padding:32px;box-shadow:0 4px 32px rgba(0,0,0,.05);transition:all .4s cubic-bezier(.22,1,.36,1)}
+.tsc:hover{transform:translateY(-6px);box-shadow:0 12px 48px rgba(0,0,0,.09)}
+
+/* Hero floats */
+.hc1{animation:f1 6.5s ease-in-out infinite}
+.hc2{animation:f2 7.5s 1s ease-in-out infinite}
+.hc3{animation:f3 8s .5s ease-in-out infinite}
+.scw{animation:sCW 22s linear infinite}
+.sccw{animation:sCCW 35s linear infinite}
+.pbar{height:100%;width:0;background:linear-gradient(90deg,#C8A96E,#e8c87c);border-radius:99px;animation:pFill 1.4s .8s cubic-bezier(.22,1,.36,1) both}
+.blk{animation:blnk 1.5s infinite}
+
+/* Grid pattern overlay */
+.gpat{position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:64px 64px}
+
+/* Stat hover */
+.si{transition:transform .3s}.sitem:hover .si{transform:scale(1.15)}
+
+/* Footer */
+.flink{color:rgba(255,255,255,.35);font-size:14px;display:block;margin-bottom:12px;transition:color .2s}
+.flink:hover{color:#C8A96E}
+.fls{color:rgba(255,255,255,.2);font-size:12px;transition:color .2s}
+.fls:hover{color:rgba(255,255,255,.5)}
+
+/* Responsive */
+@media(max-width:900px){
+  .hgrid{grid-template-columns:1fr!important}
+  .hcards{display:none!important}
+  .donly{display:none!important}
+  .mobt{display:flex!important}
+  .sg{grid-template-columns:repeat(2,1fr)!important}
+  .stg{grid-template-columns:1fr!important}
+  .scon{display:none!important}
+  .vg{grid-template-columns:repeat(2,1fr)!important}
+  .trg{grid-template-columns:repeat(2,1fr)!important}
+  .teg{grid-template-columns:1fr!important}
+  .pg{grid-template-columns:1fr!important}
+  .fg{grid-template-columns:1fr 1fr!important}
+  .rbn{flex-direction:column!important;text-align:center}
+}
+@media(max-width:600px){
+  .vg{grid-template-columns:1fr!important}
+  .crow{flex-direction:column!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Sentinel for navbar scroll detection -->
+<div id="sentinel" style="height:1px;position:absolute;top:104px;pointer-events:none"></div>
+
+<!-- PROMO TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    🚛 FREE Pickup &amp; Delivery on orders over £30 &nbsp;•&nbsp; 🎁 New Customers: 10% Off + Free Branded Laundry Bag &nbsp;•&nbsp; 🎉 Refer a Friend — Earn £25 Credit Each! &nbsp;•&nbsp;
+    🚛 FREE Pickup &amp; Delivery on orders over £30 &nbsp;•&nbsp; 🎁 New Customers: 10% Off + Free Branded Laundry Bag &nbsp;•&nbsp; 🎉 Refer a Friend — Earn £25 Credit Each! &nbsp;•&nbsp;
+    🚛 FREE Pickup &amp; Delivery on orders over £30 &nbsp;•&nbsp; 🎁 New Customers: 10% Off + Free Branded Laundry Bag &nbsp;•&nbsp; 🎉 Refer a Friend — Earn £25 Credit Each! &nbsp;•&nbsp;
+    🚛 FREE Pickup &amp; Delivery on orders over £30 &nbsp;•&nbsp; 🎁 New Customers: 10% Off + Free Branded Laundry Bag &nbsp;•&nbsp; 🎉 Refer a Friend — Earn £25 Credit Each! &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="site-nav" id="nb">
+  <div class="nav-i">
+    <a href="#" style="display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;background:#0A1628;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(10,22,40,.3)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <span class="logo-t">Press Gang <span style="color:#C8A96E">Ealing</span></span>
+    </a>
+    <div class="donly" style="display:flex;align-items:center;gap:28px">
+      <a href="#services" class="nlink">Services</a>
+      <a href="#how" class="nlink">How It Works</a>
+      <a href="#pricing" class="nlink">Pricing</a>
+      <a href="#reviews" class="nlink">Reviews</a>
+    </div>
+    <div class="donly" style="display:flex;align-items:center;gap:12px">
+      <a href="tel:02089971234" class="nphone">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        020 8997 1234
+      </a>
+      <a href="#" class="btn bg">Book Now
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <button class="mob-toggle mobt" id="mbt" onclick="toggleMob()">
+      <svg id="mi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mm">
+  <a href="#services" class="mob-link" onclick="closeMob()">Services</a>
+  <a href="#how" class="mob-link" onclick="closeMob()">How It Works</a>
+  <a href="#pricing" class="mob-link" onclick="closeMob()">Pricing</a>
+  <a href="#reviews" class="mob-link" onclick="closeMob()">Reviews</a>
+  <div style="margin-top:auto">
+    <a href="#" class="btn bgl" onclick="closeMob()" style="display:block;text-align:center;margin-bottom:18px">Book a Free Collection</a>
+    <a href="tel:02089971234" style="display:flex;justify-content:center;align-items:center;gap:6px;color:rgba(255,255,255,.4);font-size:14px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      020 8997 1234
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section style="position:relative;min-height:92vh;background:#0A1628;display:flex;align-items:center;overflow:hidden;padding:80px 0 100px">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 20%,rgba(200,169,110,.12),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(30,58,95,.6),transparent 60%);pointer-events:none"></div>
+  <div class="gpat"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(200,169,110,.25),transparent)"></div>
+  <div style="position:absolute;width:480px;height:480px;border-radius:50%;background:rgba(200,169,110,.07);top:5%;left:55%;filter:blur(70px);animation:blobA 8s ease-in-out infinite;pointer-events:none"></div>
+  <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(30,58,95,.7);top:62%;left:2%;filter:blur(48px);animation:blobA 10s 1.5s ease-in-out infinite;pointer-events:none"></div>
+  <div style="position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(200,169,110,.1);top:22%;left:82%;filter:blur(28px);animation:blobA 6s .8s ease-in-out infinite;pointer-events:none"></div>
+
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center" class="hgrid">
+    <div style="color:#fff">
+      <div class="rv" style="display:inline-flex;align-items:center;gap:7px;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.2);color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:99px;margin-bottom:28px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        Eco-Certified · Fully Insured · 20+ Years
+      </div>
+      <h1 class="rv d1" style="font-family:var(--serif);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:300;line-height:1.02;letter-spacing:-.02em;margin-bottom:22px">
+        Premium Dry<br>Cleaning, <em style="color:#C8A96E">Delivered</em><br>to Your Door.
+      </h1>
+      <p class="rv d2" style="color:rgba(255,255,255,.55);font-size:17px;line-height:1.75;margin-bottom:36px;max-width:420px">
+        Ealing's most trusted garment care service. We collect, professionally clean with eco-certified solvents, and return your clothes — freshly pressed — within 48 hours.
+      </p>
+      <div class="rv d3 crow" style="display:flex;gap:14px;margin-bottom:48px;flex-wrap:wrap">
+        <a href="#" class="btn bgl">Book a Free Collection <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#services" class="btn bgh">View Services</a>
+      </div>
+      <div class="rv d4" style="display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:28px">
+        <div style="display:flex">
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid #0A1628;background:#1E3A5F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;z-index:4">SM</div>
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid #0A1628;background:#C8A96E;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;margin-left:-10px;z-index:3">AD</div>
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid #0A1628;background:#374151;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;margin-left:-10px;z-index:2">JT</div>
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid #0A1628;background:#4B6080;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;margin-left:-10px;z-index:1">MK</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:2px;margin-bottom:4px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span style="color:#C8A96E;font-size:12px;font-weight:700;margin-left:5px">5.0</span>
+          </div>
+          <p style="color:rgba(255,255,255,.45);font-size:13px;margin:0">Loved by <strong style="color:#fff">1,000+ locals</strong> across Ealing</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating UI cards -->
+    <div class="hcards" style="position:relative;height:520px">
+      <!-- Order tracker -->
+      <div class="hc1" style="position:absolute;top:4%;left:8%;width:300px;background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <div style="width:44px;height:44px;background:rgba(200,169,110,.15);border-radius:12px;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div><p style="color:#fff;font-size:14px;font-weight:600;margin:0">Order Collected</p><p style="color:rgba(255,255,255,.4);font-size:12px;margin:3px 0 0">2 suits · 4 shirts · 1 dress</p></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="color:rgba(255,255,255,.3);font-size:12px">In cleaning</span><span style="color:#C8A96E;font-size:12px;font-weight:600">65%</span></div>
+          <div style="height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden"><div class="pbar"></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <p style="color:rgba(255,255,255,.3);font-size:11px;margin:0">Est. delivery: Tomorrow, 2 pm</p>
+          <span style="display:flex;align-items:center;gap:4px;background:rgba(52,211,153,.1);color:#34d399;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px"><span class="blk" style="width:6px;height:6px;background:#34d399;border-radius:50%;display:inline-block"></span>Live</span>
+        </div>
+      </div>
+      <!-- Offer card -->
+      <div class="hc2" style="position:absolute;bottom:16%;right:2%;width:220px;background:#C8A96E;border-radius:20px;padding:22px;box-shadow:0 20px 56px rgba(200,169,110,.4)">
+        <p style="color:rgba(255,255,255,.7);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px">New Customer</p>
+        <p style="font-family:var(--serif);color:#fff;font-size:38px;font-weight:700;line-height:1;margin:0 0 4px">10% Off</p>
+        <p style="color:rgba(255,255,255,.7);font-size:12px;margin:0;line-height:1.5">+ Free branded laundry bag<br>(£5.99 value)</p>
+      </div>
+      <!-- Eco card -->
+      <div class="hc3" style="position:absolute;bottom:43%;right:22%;width:190px;background:rgba(255,255,255,.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span style="color:rgba(255,255,255,.55);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em">Eco Certified</span>
+        </div>
+        <p style="color:rgba(255,255,255,.8);font-size:13px;line-height:1.5;margin:0">Safe solvents.<br>Zero harsh chemicals.</p>
+      </div>
+      <!-- 48h ring -->
+      <div style="position:absolute;top:38%;left:2%;width:80px;height:80px">
+        <div class="scw" style="position:absolute;inset:0;border:1px solid rgba(200,169,110,.25);border-radius:50%"></div>
+        <div class="sccw" style="position:absolute;top:-10px;left:-10px;right:-10px;bottom:-10px;border:1px solid rgba(255,255,255,.05);border-radius:50%"></div>
+        <div style="position:relative;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column">
+          <p style="color:#C8A96E;font-size:14px;font-weight:700;margin:0">48h</p>
+          <p style="color:rgba(255,255,255,.25);font-size:10px;margin:2px 0 0">return</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(to top,#F9F7F4,transparent);pointer-events:none"></div>
+</section>
+
+<!-- STATS -->
+<section style="background:#F9F7F4;padding:56px 32px;border-bottom:1px solid rgba(0,0,0,.06)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px" class="sg">
+    <div class="rv sitem" style="text-align:center;cursor:default"><div class="si" style="display:flex;justify-content:center;margin-bottom:8px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p style="font-family:var(--serif);font-size:44px;font-weight:300;color:#0A1628;margin:0 0 4px;line-height:1">20+</p><p style="color:#9ca3af;font-size:14px;margin:0">Years in Ealing</p></div>
+    <div class="rv d1 sitem" style="text-align:center;cursor:default"><div class="si" style="display:flex;justify-content:center;margin-bottom:8px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p style="font-family:var(--serif);font-size:44px;font-weight:300;color:#0A1628;margin:0 0 4px;line-height:1">1,000+</p><p style="color:#9ca3af;font-size:14px;margin:0">Happy Customers</p></div>
+    <div class="rv d2 sitem" style="text-align:center;cursor:default"><div class="si" style="display:flex;justify-content:center;margin-bottom:8px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><p style="font-family:var(--serif);font-size:44px;font-weight:300;color:#0A1628;margin:0 0 4px;line-height:1">5,000+</p><p style="color:#9ca3af;font-size:14px;margin:0">Collections Done</p></div>
+    <div class="rv d3 sitem" style="text-align:center;cursor:default"><div class="si" style="display:flex;justify-content:center;margin-bottom:8px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><p style="font-family:var(--serif);font-size:44px;font-weight:300;color:#0A1628;margin:0 0 4px;line-height:1">100%</p><p style="color:#9ca3af;font-size:14px;margin:0">Fully Insured</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:#F9F7F4;padding:96px 32px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="rv" style="text-align:center;margin-bottom:72px">
+      <span style="display:block;color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">Simple 3-Step Process</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:#0A1628;margin:0 0 12px;letter-spacing:-.02em">Effortless from <em style="color:#C8A96E">start to finish</em></h2>
+      <p style="color:#9ca3af;font-size:17px;margin:0 auto;max-width:460px">From the moment you book to the moment we knock — we handle every detail.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative" class="stg">
+      <div class="scon" style="position:absolute;top:52px;left:calc(16.67% + 28px);right:calc(16.67% + 28px);height:1px;background-image:repeating-linear-gradient(90deg,rgba(200,169,110,.3) 0,rgba(200,169,110,.3) 6px,transparent 6px,transparent 14px)"></div>
+      <div class="rv stpc">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px">
+          <div style="width:52px;height:52px;border-radius:16px;background:#C8A96E;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(200,169,110,.4)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <span style="font-family:var(--serif);font-size:60px;font-weight:700;color:#f3f4f6;line-height:1">01</span>
+        </div>
+        <h3 style="color:#0A1628;font-size:20px;font-weight:600;margin:0 0 10px">We Collect</h3>
+        <p style="color:#6b7280;font-size:14px;line-height:1.75;margin:0">Book in under 60 seconds. Your dedicated driver arrives at the exact time you choose — no window, no waiting around.</p>
+        <div class="sbar" style="background:#C8A96E"></div>
+      </div>
+      <div class="rv d1 stpc">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px">
+          <div style="width:52px;height:52px;border-radius:16px;background:#1E3A5F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(30,58,95,.4)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <span style="font-family:var(--serif);font-size:60px;font-weight:700;color:#f3f4f6;line-height:1">02</span>
+        </div>
+        <h3 style="color:#0A1628;font-size:20px;font-weight:600;margin:0 0 10px">We Clean</h3>
+        <p style="color:#6b7280;font-size:14px;line-height:1.75;margin:0">Garments treated with eco-certified, fabric-safe solvents. Each item hand-inspected before packaging — no shortcuts, ever.</p>
+        <div class="sbar" style="background:#1E3A5F"></div>
+      </div>
+      <div class="rv d2 stpc">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px">
+          <div style="width:52px;height:52px;border-radius:16px;background:#0A1628;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(10,22,40,.4)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <span style="font-family:var(--serif);font-size:60px;font-weight:700;color:#f3f4f6;line-height:1">03</span>
+        </div>
+        <h3 style="color:#0A1628;font-size:20px;font-weight:600;margin:0 0 10px">We Deliver</h3>
+        <p style="color:#6b7280;font-size:14px;line-height:1.75;margin:0">Clean, pressed, beautifully packaged — returned to your door within 48 hours. Next-day and same-day express available.</p>
+        <div class="sbar" style="background:#0A1628"></div>
+      </div>
+    </div>
+    <div class="rv d3" style="text-align:center;margin-top:52px">
+      <a href="#" class="btn bgn">Book My First Collection <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <p style="color:#9ca3af;font-size:13px;margin-top:10px">Free collection &amp; delivery on orders over £30</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:#fff;padding:96px 32px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="rv" style="margin-bottom:56px">
+      <span style="display:block;color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px">Our Services</span>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
+        <h2 style="font-family:var(--serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:#0A1628;margin:0;letter-spacing:-.02em;max-width:360px">Everything your wardrobe <em style="color:#C8A96E">deserves</em></h2>
+        <p style="color:#9ca3af;font-size:15px;max-width:280px;line-height:1.7;margin:0">From daily shirts to once-in-a-lifetime gowns — every garment treated with the same precision.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="vg">
+      <div class="rv svc"><span style="position:absolute;top:18px;right:18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C8A96E;background:rgba(200,169,110,.1);padding:4px 10px;border-radius:99px">Popular</span><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(200,169,110,.12);color:#C8A96E;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Dry Cleaning</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">Expert solvent care for suits, coats, evening wear, and delicate fabrics. Professional stain removal included.</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#C8A96E;font-size:13px;font-weight:700">From £8</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#C8A96E"></div></div>
+      <div class="rv d1 svc"><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(30,58,95,.1);color:#1E3A5F;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20.84 4.61 12 12 3.16 4.61"/><path d="M21 5H3l-1 16h20L21 5z"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Wash &amp; Iron</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">Freshly laundered and crisp-pressed shirts and workwear. Ready for your wardrobe, not your ironing board.</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#1E3A5F;font-size:13px;font-weight:700">From £12</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#1E3A5F"></div></div>
+      <div class="rv d2 svc"><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(75,85,99,.1);color:#4b5563;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Alterations</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">In-house tailoring for hems, resizing, zip replacements, and bespoke repairs. Clothes that fit perfectly.</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#4b5563;font-size:13px;font-weight:700">From £10</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#4b5563"></div></div>
+      <div class="rv d1 svc"><span style="position:absolute;top:18px;right:18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C8A96E;background:rgba(200,169,110,.1);padding:4px 10px;border-radius:99px">Specialist</span><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(200,169,110,.12);color:#C8A96E;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Wedding Dress</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">Specialist cleaning for your most precious garment. Tissue-wrapped, preservation-boxed, protected for decades.</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#C8A96E;font-size:13px;font-weight:700">From £85</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#C8A96E"></div></div>
+      <div class="rv d2 svc"><span style="position:absolute;top:18px;right:18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1E3A5F;background:rgba(30,58,95,.1);padding:4px 10px;border-radius:99px">Express</span><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(30,58,95,.1);color:#1E3A5F;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Same-Day Express</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">Need it back before evening? Our rush service collects and delivers the same day, guaranteed.</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#1E3A5F;font-size:13px;font-weight:700">From £15</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#1E3A5F"></div></div>
+      <div class="rv d3 svc"><div class="sico" style="width:46px;height:46px;border-radius:14px;background:rgba(10,22,40,.08);color:#0A1628;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><h3 style="color:#0A1628;font-size:18px;font-weight:600;margin:0 0 10px">Bundle Packages</h3><p style="color:#6b7280;font-size:13px;line-height:1.75;margin:0 0 22px">Value wash-and-fold for families &amp; Airbnb hosts. 10 kg (£35) · 20 kg (£65) · 40 kg (£120).</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#0A1628;font-size:13px;font-weight:700">From £35</span><span class="bcta" style="display:flex;align-items:center;gap:3px;color:#C8A96E;font-size:12px;font-weight:600">Book now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span></div><div class="abar" style="background:#0A1628"></div></div>
+    </div>
+    <!-- pricing callout -->
+    <div id="pricing" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" class="pg">
+      <div class="rv d1" style="background:#0A1628;border-radius:28px;padding:36px;color:#fff">
+        <span style="color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Standard Wash</span>
+        <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;margin:12px 0 22px">Simple, transparent pricing</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.7);font-size:14px"><span>10 kg Wash &amp; Fold</span><span style="color:#C8A96E;font-weight:600">£35</span></div>
+          <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.7);font-size:14px"><span>20 kg Wash &amp; Fold</span><span style="color:#C8A96E;font-weight:600">£65</span></div>
+          <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.7);font-size:14px"><span>40 kg Bundle</span><span style="color:#C8A96E;font-weight:600">£120</span></div>
+          <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.7);font-size:14px"><span>60 kg Bundle</span><span style="color:#C8A96E;font-weight:600">£150</span></div>
+        </div>
+      </div>
+      <div class="rv d2" style="background:rgba(200,169,110,.06);border:1px solid rgba(200,169,110,.2);border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span style="color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">What's included</span>
+          <div style="display:flex;flex-direction:column;gap:13px;margin-top:20px">
+            <div style="display:flex;align-items:center;gap:10px;color:#0A1628;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Detergent &amp; softener included</div>
+            <div style="display:flex;align-items:center;gap:10px;color:#0A1628;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Tumble dry &amp; neat folding</div>
+            <div style="display:flex;align-items:center;gap:10px;color:#0A1628;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Next-day turnaround guaranteed</div>
+            <div style="display:flex;align-items:center;gap:10px;color:#0A1628;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Free collection over £30</div>
+          </div>
+        </div>
+        <a href="#" style="display:inline-flex;align-items:center;gap:6px;color:#0A1628;font-weight:600;font-size:14px;margin-top:24px">Book now <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section style="background:#0A1628;padding:88px 32px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="rv" style="text-align:center;margin-bottom:52px">
+      <h2 style="font-family:var(--serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:#fff;margin:0 0 14px;letter-spacing:-.02em">Why Ealing chooses <em style="color:#C8A96E">Press Gang</em></h2>
+      <p style="color:rgba(255,255,255,.4);font-size:16px;margin:0">Two decades of earned trust, one perfectly pressed garment at a time.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px" class="trg">
+      <div class="rv trc"><div class="tico" style="display:flex;justify-content:center;margin-bottom:10px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><p style="color:#fff;font-size:13px;font-weight:600;margin:0 0 4px">48-Hour Turnaround</p><p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">Next-day available</p></div>
+      <div class="rv d1 trc"><div class="tico" style="display:flex;justify-content:center;margin-bottom:10px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><p style="color:#fff;font-size:13px;font-weight:600;margin:0 0 4px">Eco-Certified</p><p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">Safe for your family</p></div>
+      <div class="rv d2 trc"><div class="tico" style="display:flex;justify-content:center;margin-bottom:10px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><p style="color:#fff;font-size:13px;font-weight:600;margin:0 0 4px">Fully Insured</p><p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">Every garment protected</p></div>
+      <div class="rv d3 trc"><div class="tico" style="display:flex;justify-content:center;margin-bottom:10px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><p style="color:#fff;font-size:13px;font-weight:600;margin:0 0 4px">Free Collection</p><p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">Orders over £30</p></div>
+      <div class="rv d4 trc"><div class="tico" style="display:flex;justify-content:center;margin-bottom:10px;color:#C8A96E"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p style="color:#fff;font-size:13px;font-weight:600;margin:0 0 4px">5-Star Rated</p><p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">1,000+ happy locals</p></div>
+    </div>
+    <div class="rv d2" style="background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.2);border-radius:20px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div><p style="color:#C8A96E;font-weight:700;font-size:14px;margin:0 0 4px">🎁 New Customer Offer</p><p style="color:#fff;font-weight:600;font-size:18px;margin:0 0 4px">10% off your first order</p><p style="color:rgba(255,255,255,.5);font-size:13px;margin:0">Plus a free branded laundry bag (worth £5.99) — no code needed</p></div>
+      <a href="#" class="btn bgl" style="white-space:nowrap">Claim My Offer</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" style="background:#F9F7F4;padding:96px 32px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="rv" style="text-align:center;margin-bottom:52px">
+      <span style="display:block;color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">Customer Reviews</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:#0A1628;margin:0;letter-spacing:-.02em">Loved by locals, <em style="color:#C8A96E">every time</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:24px" class="teg">
+      <div class="rv tsc"><div style="display:flex;gap:2px;margin-bottom:18px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote style="color:#4b5563;font-size:14px;line-height:1.8;margin:0 0 24px;font-style:italic">"I've been using Press Gang for over five years — their dry cleaning is always perfect, and the door-to-door service is a genuine time-saver for busy people like me."</blockquote><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#1E3A5F;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0">SM</div><div><p style="color:#0A1628;font-weight:600;font-size:14px;margin:0">Sarah M.</p><p style="color:#9ca3af;font-size:12px;margin:3px 0 0">📍 Ealing Broadway</p></div></div></div>
+      <div class="rv d1 tsc"><div style="display:flex;gap:2px;margin-bottom:18px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote style="color:#4b5563;font-size:14px;line-height:1.8;margin:0 0 24px;font-style:italic">"I was nervous about sending my wedding gown, but they handled it with exceptional care. It came back spotless, beautifully packaged, and looking brand new."</blockquote><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#C8A96E;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0">AD</div><div><p style="color:#0A1628;font-weight:600;font-size:14px;margin:0">Anita D.</p><p style="color:#9ca3af;font-size:12px;margin:3px 0 0">📍 South Ealing</p></div></div></div>
+      <div class="rv d2 tsc"><div style="display:flex;gap:2px;margin-bottom:18px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C8A96E" stroke="#C8A96E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote style="color:#4b5563;font-size:14px;line-height:1.8;margin:0 0 24px;font-style:italic">"Efficient, professional, and superb value. The collection and delivery is absolutely brilliant. I'll never use another dry cleaner in Ealing."</blockquote><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#374151;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0">JT</div><div><p style="color:#0A1628;font-weight:600;font-size:14px;margin:0">James T.</p><p style="color:#9ca3af;font-size:12px;margin:3px 0 0">📍 Hanwell</p></div></div></div>
+    </div>
+    <!-- Referral banner -->
+    <div class="rv d2 rbn" style="background:linear-gradient(135deg,#0A1628,#1E3A5F);border-radius:28px;padding:44px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,110,.12),transparent 70%);pointer-events:none"></div>
+      <div style="position:relative">
+        <span style="display:inline-block;background:rgba(200,169,110,.15);border:1px solid rgba(200,169,110,.25);color:#C8A96E;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:16px">Referral Programme</span>
+        <h3 style="font-family:var(--serif);font-size:32px;font-weight:300;color:#fff;margin:0 0 10px">Refer a friend, earn <em style="color:#C8A96E">£25 each</em></h3>
+        <p style="color:rgba(255,255,255,.55);font-size:14px;margin:0;max-width:420px;line-height:1.75">After your referral completes 3 orders within 2 months, you both receive £25 credit or a gift voucher — Amazon, M&amp;S, John Lewis, Deliveroo &amp; more.</p>
+      </div>
+      <a href="mailto:hello@pressgangealing.co.uk" class="btn bgl" style="position:relative;white-space:nowrap">Start Referring <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0A1628;border-top:1px solid rgba(255,255,255,.05);padding:72px 32px 40px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:52px" class="fg">
+      <div>
+        <a href="#" style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+          <div style="width:36px;height:36px;background:#C8A96E;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <span style="font-family:var(--serif);font-size:18px;font-weight:600;color:#fff">Press Gang Ealing</span>
+        </a>
+        <p style="color:rgba(255,255,255,.35);font-size:14px;line-height:1.75;margin-bottom:18px">Premium dry cleaning &amp; laundry in Ealing. Trusted by locals for over 20 years.</p>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.2);color:#C8A96E;font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px">🌿 Eco-certified process</span>
+      </div>
+      <div>
+        <h4 style="color:rgba(255,255,255,.7);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px">Services</h4>
+        <a href="#services" class="flink">Dry Cleaning</a>
+        <a href="#services" class="flink">Wash &amp; Iron</a>
+        <a href="#services" class="flink">Alterations</a>
+        <a href="#services" class="flink">Wedding Dress</a>
+        <a href="#services" class="flink">Bundle Packages</a>
+      </div>
+      <div>
+        <h4 style="color:rgba(255,255,255,.7);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px">Company</h4>
+        <a href="#" class="flink">About Us</a>
+        <a href="#how" class="flink">How It Works</a>
+        <a href="#pricing" class="flink">Pricing</a>
+        <a href="#reviews" class="flink">Reviews</a>
+        <a href="#" class="flink">Refer a Friend</a>
+      </div>
+      <div>
+        <h4 style="color:rgba(255,255,255,.7);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px">Get In Touch</h4>
+        <a href="tel:02089971234" class="flink" style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>020 8997 1234</a>
+        <a href="mailto:hello@pressgangealing.co.uk" class="flink" style="display:flex;align-items:center;gap:8px;word-break:break-all"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>hello@pressgangealing.co.uk</a>
+        <div style="display:flex;align-items:flex-start;gap:8px;color:rgba(255,255,255,.35);font-size:14px;margin-bottom:24px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ealing, London, W5</div>
+        <a href="#" class="btn bg">Book Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <p id="yr" style="color:rgba(255,255,255,.2);font-size:13px;margin:0"></p>
+      <div style="display:flex;gap:24px">
+        <a href="#" class="fls">Privacy Policy</a>
+        <a href="#" class="fls">Terms of Service</a>
+        <a href="#" class="fls">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent='© '+new Date().getFullYear()+' Press Gang Ealing. All rights reserved.';
+
+var nb=document.getElementById('nb');
+var sentinel=document.getElementById('sentinel');
+var io1=new IntersectionObserver(function(e){e.forEach(function(x){nb.classList.toggle('sc',!x.isIntersecting)});},{threshold:0});
+io1.observe(sentinel);
+
+function toggleMob(){document.getElementById('mm').classList.toggle('open')}
+function closeMob(){document.getElementById('mm').classList.remove('open')}
+
+var io2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io2.unobserve(x.target)}});},{threshold:0.1,rootMargin:'-20px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io2.observe(el)});
+</script>
+</body>
+</html>

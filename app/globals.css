@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #fff;
+  color: #0a1628;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom scrollbar ─────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f7f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8a96e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89357;
+}
+
+/* ─── Global link reset ────────────────────────────────────────────────────── */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ─── Selection colour ─────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(200, 169, 110, 0.25);
+  color: #0a1628;
+}
+
+/* ─── Focus-visible ring ───────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #c8a96e;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Grid background pattern (used in hero) ──────────────────────────────── */
+
+.grid-pattern {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ─── Ticker animation ─────────────────────────────────────────────────────── */
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 28s linear infinite;
+}
+
+/* ─── Progress bar fill ────────────────────────────────────────────────────── */
+
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 65%;
+  }
+}
+
+.animate-progress {
+  animation: progress-fill 1.4s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Pulse dot ────────────────────────────────────────────────────────────── */
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-blink {
+  animation: blink 1.5s infinite;
+}
