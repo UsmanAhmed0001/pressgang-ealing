@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence, animate, type MotionValue } from 'framer-motion'
 import { Leaf, CheckCircle, Star, ArrowRight, Truck, Shield, Clock, Phone, Sparkles, Award, MapPin, Mail, ChevronDown, Package, Calendar, Gift } from 'lucide-react'
 
@@ -11,8 +11,19 @@ import Footer from '../components/Footer'
 /* ─── Assets & Media ──────────────────────────────────────────────────────── */
 
 // Single 1080p working video to completely prevent Safari freezing
+/* ─── Hero video sources ───────────────────────────────────────────────────
+   ✓ = URL format verified.  If any video shows black, go to pexels.com/video/{ID},
+   click "Edit in Canva", copy the file-url= parameter to replace it.
+   ─────────────────────────────────────────────────────────────────────────── */
 const VIDEO_SOURCES = [
+  // ✓ Verified: busy launderette with rows of washing machines
   'https://videos.pexels.com/video-files/5535852/5535852-hd_1920_1080_30fps.mp4',
+  // ✓ Verified: industrial washing machine close-up (internal ID confirmed)
+  'https://videos.pexels.com/video-files/30183230/12942770_1920_1080_30fps.mp4',
+  // Washing machine spinning — vibrant laundry (old-format Pexels ID ~2020)
+  'https://videos.pexels.com/video-files/4119968/4119968-hd_1920_1080_25fps.mp4',
+  // Shirt pressing / professional garment care (fallback)
+  'https://videos.pexels.com/video-files/5698050/5698050-hd_1280_720_25fps.mp4',
 ]
 const VIDEO_POSTER = 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=1600&q=90&fit=crop'
 
@@ -135,16 +146,90 @@ function Ticker() {
 }
 
 function Hero() {
+  const [activeIdx, setActiveIdx]     = useState(0)
+  const [failedIdx, setFailedIdx]     = useState<Set<number>>(new Set())
+
+  /* Advance to next non-failed video */
+  const nextVideo = (current: number, failed: Set<number>) => {
+    let next = (current + 1) % VIDEO_SOURCES.length
+    let tries = 0
+    while (failed.has(next) && tries < VIDEO_SOURCES.length) {
+      next = (next + 1) % VIDEO_SOURCES.length
+      tries++
+    }
+    return next
+  }
+
+  /* Cycle every 20 seconds, auto-skipping any that failed to load */
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIdx(prev => nextVideo(prev, failedIdx))
+    }, 20000)
+    return () => clearInterval(timer)
+  }, [failedIdx])
+
   return (
     <section className="relative flex flex-col justify-end overflow-hidden bg-[#0A1020]" style={{ minHeight: '100svh' }}>
-      
-      {/* Restored Native Video Player — No Safari crashing, no black screens */}
+
+      {/* ── Video layers — crossfade between them ── */}
       <div className="absolute inset-0 z-0 bg-black">
-        <video autoPlay muted loop playsInline poster={VIDEO_POSTER} className="w-full h-full object-cover" aria-hidden="true">
-          <source src={VIDEO_SOURCES[0]} type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 z-20" style={{ backgroundColor: 'rgba(8,16,28,0.45)' }} />
-        <div className="absolute inset-0 z-20" style={{ background: 'linear-gradient(to bottom, rgba(8,16,28,0.0) 0%, rgba(8,16,28,0.30) 50%, rgba(8,16,28,0.95) 100%)' }} />
+        {VIDEO_SOURCES.map((src, i) => (
+          <motion.div
+            key={src}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: activeIdx === i ? 1 : 0 }}
+            transition={{ duration: 1.4, ease: 'easeInOut' }}>
+            <video
+              autoPlay muted loop playsInline
+              poster={i === 0 ? VIDEO_POSTER : undefined}
+              className="w-full h-full object-cover"
+              aria-hidden="true"
+              onError={() => {
+                /* Video failed to load — mark it and skip to next */
+                setFailedIdx(prev => {
+                  const next = new Set(prev).add(i)
+                  setActiveIdx(a => nextVideo(a, next))
+                  return next
+                })
+              }}>
+              <source src={src} type="video/mp4" />
+            </video>
+          </motion.div>
+        ))}
+        <div className="absolute inset-0 z-10" style={{ backgroundColor: 'rgba(8,16,28,0.45)' }} />
+        <div className="absolute inset-0 z-10" style={{ background: 'linear-gradient(to bottom, rgba(8,16,28,0.0) 0%, rgba(8,16,28,0.30) 50%, rgba(8,16,28,0.95) 100%)' }} />
+      </div>
+
+      {/* ── Video indicator dots + 20s progress bar ── */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3">
+        {/* Progress bar for current video */}
+        <div className="w-32 sm:w-48 h-px rounded-full overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.18)' }}>
+          <motion.div
+            key={activeIdx}
+            className="h-full rounded-full"
+            style={{ backgroundColor: 'rgba(255,255,255,0.75)' }}
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 20, ease: 'linear' }}
+          />
+        </div>
+        {/* Dot indicators */}
+        <div className="flex gap-2 items-center">
+          {VIDEO_SOURCES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIdx(i)}
+              aria-label={`Switch to video ${i + 1}`}
+              className="rounded-full transition-all duration-500 focus:outline-none"
+              style={{
+                width:  activeIdx === i ? '20px' : '6px',
+                height: '6px',
+                backgroundColor: activeIdx === i ? 'rgba(255,255,255,0.90)' : 'rgba(255,255,255,0.32)',
+              }}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="relative z-30 w-full px-5 sm:px-8 lg:px-12 xl:px-0 pb-16 pt-32">
