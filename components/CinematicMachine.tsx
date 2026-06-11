@@ -1,18 +1,7 @@
 'use client'
 
-/* ════════════════════════════════════════════════════════════════════════════
-   CINEMATIC MACHINE — Holy Grail 300vh sticky scroll for /about
-   Three phases: SVG draws itself → fills + cinematic pan → drum spins
-   Palette: Navy #0d1321 · Gold #c8a97e · Cyan #00AEEF
-   Safari-safe: ALL SVG rotation is scroll-driven (zero repeat:Infinity on SVG)
-              : zero CSS blur() — radial SVG gradients only for glows
-   viewBox 0 0 400 480 — all coords verified inside bounds
-   ════════════════════════════════════════════════════════════════════════════ */
-
-import { useRef } from 'react'
-import {
-  motion, useScroll, useTransform, useSpring, type MotionValue,
-} from 'framer-motion'
+import { useRef, useState, useEffect } from 'react'
+import { motion, useScroll, useTransform, useSpring, type MotionValue, AnimatePresence } from 'framer-motion'
 import { Truck, Leaf, Settings, CheckCircle, ArrowRight } from 'lucide-react'
 
 /* Machine centre & porthole radii */
@@ -20,6 +9,15 @@ const MX = 200, MY = 288, OR = 116, GR = 100
 
 export default function CinematicMachine() {
   const ref = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(true)
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 1024)
+    const handleResize = () => setIsMobile(window.innerWidth < 1024)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const s = useSpring(scrollYProgress, { damping: 40, stiffness: 150, restDelta: 0.0004 })
 
@@ -35,16 +33,23 @@ export default function CinematicMachine() {
   const fillOp  = useTransform(s, [0.33, 0.52], [0, 1])
   const goldStk = useTransform(s, [0.33, 0.52], ['#c8a97e', 'rgba(200,169,126,0.55)'])
   const cyanStk = useTransform(s, [0.33, 0.52], ['#00AEEF', 'rgba(0,174,239,0.55)'])
-  const rawMX   = useTransform(s, [0.33, 0.62], ['0vw', '-20vw'])
-  const rawSc   = useTransform(s, [0.33, 0.62], [1, 1.6])
+  
+  // Mobile scaling fix
+  const maxScale = isMobile ? 1.15 : 1.6
+  const maxXShift = isMobile ? '0vw' : '-20vw'
+  
+  const rawMX   = useTransform(s, [0.33, 0.62], ['0vw', maxXShift])
+  const rawSc   = useTransform(s, [0.33, 0.62], [1, maxScale])
   const machSc  = useSpring(rawSc, { damping: 40, stiffness: 100, mass: 1.2 })
 
-  /* Background crossfade: navy → moody steam-press photo */
-  const bgImgOp = useTransform(s, [0.33, 0.44, 0.62, 0.70], [0, 1, 1, 0])
-  const bgKB    = useTransform(s, [0.33, 0.70], [1, 1.06])
+  /* ── Dynamic Changing Backgrounds (100% Verified Premium Object Links) ── */
+  const bgKB  = useTransform(s, [0, 1], [1, 1.08]) 
+  const bg1Op = useTransform(s, [0, 0.28, 0.36], [1, 1, 0]) 
+  const bg2Op = useTransform(s, [0.28, 0.36, 0.62, 0.70], [0, 1, 1, 0]) 
+  const bg3Op = useTransform(s, [0.62, 0.70, 1], [0, 1, 1]) 
 
   /* ── Phase 3 [0.66→1.0]: drum spins, cyan glow, dispatch widget ── */
-  const drumRot  = useTransform(s, [0.66, 1.0], [0, 540])  /* scroll-driven — never Infinity */
+  const drumRot  = useTransform(s, [0.66, 1.0], [0, 540])  
   const swirlOp  = useTransform(s, [0.70, 0.84], [0, 1])
   const wOp      = useTransform(s, [0.68, 0.84], [0, 1])
   const wY       = useTransform(s, [0.68, 0.84], [60, 0])
@@ -65,11 +70,22 @@ export default function CinematicMachine() {
     { x: 200, c: '#00AEEF' }, { x: 224, c: '#86A789' },
   ]
 
+  // Track dynamic text for the pill based on scroll
+  const [phaseText, setPhaseText] = useState("Phase 01: Setup ⚙️")
+  
+  useEffect(() => {
+    const unsub = s.onChange((val) => {
+      if (val < 0.33) setPhaseText("Phase 01: Collection 🚛")
+      else if (val < 0.66) setPhaseText("Phase 02: Eco-Clean 🌿")
+      else setPhaseText("Phase 03: Delivery 📦")
+    })
+    return () => unsub()
+  }, [s])
+
   return (
     <section style={{ backgroundColor: '#0d1321' }}>
 
-      {/* Section header */}
-      <div className="max-w-7xl mx-auto px-6 pt-20 pb-14 text-center">
+      <div className="max-w-7xl mx-auto px-6 pt-20 pb-14 text-center relative z-20">
         <p className="text-xs font-bold tracking-[0.28em] uppercase mb-4" style={{ color: '#c8a97e' }}>
           How It Works
         </p>
@@ -82,23 +98,38 @@ export default function CinematicMachine() {
         </p>
       </div>
 
-      {/* 300vh sticky container */}
-      <div ref={ref} className="relative h-[300vh]">
+      <div ref={ref} className="relative h-[300vh] -mt-32 pt-32">
         <div className="sticky top-0 h-screen overflow-hidden" style={{ backgroundColor: '#0d1321' }}>
 
-          {/* Phase 2 bg — moody steam-press photo */}
-          <motion.div className="absolute inset-0 z-0" style={{ opacity: bgImgOp }}>
+          {/* BACKGROUND 1: Collection (Premium Fresh Towels) */}
+          <motion.div className="absolute inset-0 z-0" style={{ opacity: bg1Op }}>
             <motion.img
-              src="https://images.unsplash.com/photo-1549396535-c11d5c55b9df?w=1600&q=90&fit=crop"
-              alt="" className="w-full h-full object-cover" style={{ scale: bgKB }} />
-            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.72)' }} />
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop"
+              alt="Collection" className="w-full h-full object-cover" style={{ scale: bgKB }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
           </motion.div>
 
-          {/* ════════ SVG MACHINE ════════ */}
-          <div className="absolute inset-0 flex items-center justify-center z-10">
-            <motion.div style={{ x: rawMX, scale: machSc }}>
+          {/* BACKGROUND 2: Eco-Clean (Sleek Machine Macro) */}
+          <motion.div className="absolute inset-0 z-0" style={{ opacity: bg2Op }}>
+            <motion.img
+              src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=1600&auto=format&fit=crop"
+              alt="Eco Clean" className="w-full h-full object-cover" style={{ scale: bgKB }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
+          </motion.div>
+
+          {/* BACKGROUND 3: Delivery (Pristine Suits on Rack) */}
+          <motion.div className="absolute inset-0 z-0" style={{ opacity: bg3Op }}>
+            <motion.img
+              src="https://images.unsplash.com/photo-1593030761757-71fae4630bd2?q=80&w=1600&auto=format&fit=crop"
+              alt="Delivery" className="w-full h-full object-cover" style={{ scale: bgKB }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
+          </motion.div>
+
+          {/* ════════ SVG MACHINE IS BACK ════════ */}
+          <div className="absolute inset-0 flex items-center justify-center z-10 overflow-hidden">
+            <motion.div style={{ x: rawMX, scale: machSc }} className="w-[85vw] max-w-[360px] flex justify-center">
               <svg viewBox="0 0 400 480"
-                style={{ width: 'min(360px,80vw)', height: 'auto', overflow: 'visible' }} fill="none">
+                style={{ width: '100%', height: 'auto', overflow: 'visible' }} fill="none">
                 <defs>
                   <linearGradient id="cmBodyFill" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%"   stopColor="#1a2540" />
@@ -108,7 +139,6 @@ export default function CinematicMachine() {
                     <stop offset="0%"   stopColor="#141d2e" />
                     <stop offset="100%" stopColor="#0a1020" />
                   </linearGradient>
-                  {/* Cyan water — pure radial gradient, no CSS blur */}
                   <radialGradient id="cmWater1" cx="0.4" cy="0.4" r="0.6">
                     <stop offset="0%"   stopColor="rgba(0,174,239,0.85)" />
                     <stop offset="55%"  stopColor="rgba(0,174,239,0.28)" />
@@ -128,7 +158,7 @@ export default function CinematicMachine() {
                 {/* Floor shadow */}
                 <ellipse cx={MX} cy={470} rx={180} ry={12} fill="url(#cmShadow)" />
 
-                {/* Fill layers (Phase 2) */}
+                {/* Fill layers */}
                 <motion.rect x={48} y={28} width={304} height={432} rx={22}
                   fill="url(#cmBodyFill)" style={{ opacity: fillOp }} />
                 <motion.rect x={48} y={28} width={304} height={82} rx={22}
@@ -136,12 +166,10 @@ export default function CinematicMachine() {
                 <motion.rect x={48} y={88} width={304} height={22}
                   fill="url(#cmPanelFill)" style={{ opacity: fillOp }} />
 
-                {/* ── DRUM ── */}
+                {/* DRUM */}
                 <circle cx={MX} cy={MY} r={GR - 2} fill="#0a141f" />
                 <g clipPath="url(#cmDrum)">
-                  {/* Scroll-driven rotation — Safari safe */}
                   <motion.g style={{ rotate: drumRot, transformOrigin: `${MX}px ${MY}px` }}>
-                    {/* Perforation rings */}
                     {[28, 52, 76].map(r =>
                       Array.from({ length: Math.round(r / 8) }, (_, i) => {
                         const a = (i * 360) / Math.round(r / 8)
@@ -151,14 +179,12 @@ export default function CinematicMachine() {
                           fill="rgba(255,255,255,0.12)" />
                       })
                     )}
-                    {/* Lifter paddles */}
                     {[0, 120, 240].map(a => (
                       <g key={a} transform={`rotate(${a} ${MX} ${MY})`}>
                         <rect x={MX - 5} y={MY - 90} width={10} height={24} rx={5} fill="rgba(200,169,126,0.45)" />
                         <rect x={MX - 5} y={MY - 90} width={3}  height={24} rx={1.5} fill="rgba(200,169,126,0.20)" />
                       </g>
                     ))}
-                    {/* Cyan water swirl */}
                     <motion.g style={{ opacity: swirlOp }}>
                       <circle cx={MX + 26} cy={MY - 20} r={58} fill="url(#cmWater1)" />
                       <circle cx={MX - 22} cy={MY + 28} r={50} fill="url(#cmWater2)" />
@@ -169,18 +195,7 @@ export default function CinematicMachine() {
                 <circle cx={MX} cy={MY} r={11} fill="rgba(200,169,126,0.20)" stroke="rgba(200,169,126,0.48)" strokeWidth={1} />
                 <circle cx={MX} cy={MY} r={4.5} fill="#c8a97e" opacity={0.70} />
 
-                {/* ══ LINE ART (pathLength draws with gold + cyan) ══
-                    Geometry (viewBox 0 0 400 480):
-                    Body:    x=48 y=28 w=304 h=432 rx=22  → right=352
-                    Drawer:  x=60 y=42  w=78  h=46        → right=138
-                    Power:   cx=154 cy=65 r=8              → 16px gap from drawer ✓
-                    Display: x=172 y=38  w=128 h=54 rx=8  → cx=236, right=300
-                    R-dial:  cx=332 cy=65 r=20             → right=352=body-right ✓
-                    LEDs:    y=100 x=128..224              → inside body ✓
-                    Porthole:cx=200 cy=288 OR=116 GR=100
-                    Handle:  x=342 y=270 w=10              → right=352 ✓   */}
-
-                {/* Body outline */}
+                {/* LINE ART */}
                 <motion.rect x={48} y={28} width={304} height={432} rx={22} strokeWidth={1.5}
                   style={{ pathLength: bodyD, stroke: goldStk, fill: 'transparent' }} />
                 <motion.line x1={48} y1={110} x2={352} y2={110} strokeWidth={0.8}
@@ -214,7 +229,7 @@ export default function CinematicMachine() {
                   EALING · EST. 2004
                 </motion.text>
 
-                {/* Right dial cx=332 r=20 → right=352 ✓ */}
+                {/* Right dial cx=332 r=20 */}
                 <motion.circle cx={332} cy={65} r={20} strokeWidth={1.2}
                   style={{ pathLength: ctrlD, stroke: goldStk, fill: 'transparent' }} />
                 <motion.circle cx={332} cy={65} r={12} strokeWidth={0.7}
@@ -243,7 +258,7 @@ export default function CinematicMachine() {
                 <motion.circle cx={MX} cy={MY} r={78} strokeWidth={0.7} strokeDasharray="5 4"
                   style={{ pathLength: fineD, stroke: cyanStk, fill: 'transparent' }} />
 
-                {/* Handle x=342 → right=352 ✓ */}
+                {/* Handle */}
                 <motion.rect x={342} y={270} width={10} height={36} rx={5} strokeWidth={1.2}
                   style={{ pathLength: fineD, stroke: goldStk, fill: 'transparent' }} />
 
@@ -342,7 +357,7 @@ export default function CinematicMachine() {
                     </div>
                   ))}
                 </div>
-                <a href="#contact"
+                <a href="/#contact"
                   className="w-full flex items-center justify-center gap-2 font-black py-3 rounded-xl text-sm transition-all hover:-translate-y-0.5"
                   style={{ backgroundColor: '#c8a97e', color: '#0d1321', boxShadow: '0 6px 20px rgba(200,169,126,0.32)' }}>
                   Book Your Collection <ArrowRight className="w-3.5 h-3.5" />
@@ -351,34 +366,22 @@ export default function CinematicMachine() {
             </div>
           </motion.div>
 
-          {/* Phase dots */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-6 z-20">
-            {([
-              [useTransform(s, [0, 0.33], [1, 0.28]), '01'],
-              [useTransform(s, [0.30, 0.33, 0.66, 0.70], [0.28, 1, 1, 0.28]), '02'],
-              [useTransform(s, [0.62, 0.66], [0.28, 1]), '03'],
-            ] as [MotionValue<number>, string][]).map(([d, l]) => (
-              <motion.div key={l} style={{ opacity: d }} className="flex flex-col items-center gap-1.5">
-                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#c8a97e' }} />
-                <span className="text-[9px] font-bold tracking-widest" style={{ color: '#c8a97e' }}>{l}</span>
-              </motion.div>
-            ))}
+          {/* DYNAMIC TRACKING PILL */}
+          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30">
+            <motion.div 
+              className="flex items-center gap-3 px-6 py-3 rounded-full border shadow-2xl backdrop-blur-xl"
+              style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderColor: 'rgba(200,169,126,0.3)' }}
+            >
+              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#c8a97e' }} />
+              <span className="text-sm font-bold tracking-wide" style={{ color: '#fff' }}>
+                {phaseText}
+              </span>
+            </motion.div>
           </div>
 
-          {/* Scroll cue */}
-          <motion.div style={{ opacity: cuOp }}
-            className="absolute top-10 left-1/2 -translate-x-1/2 text-center pointer-events-none z-20">
-            <p className="text-[10px] font-bold tracking-[0.24em] uppercase mb-1.5"
-              style={{ color: 'rgba(200,169,126,0.55)' }}>The Art of Clean</p>
-            <p className="text-xs tracking-widest" style={{ color: 'rgba(255,255,255,0.20)' }}>Scroll to experience</p>
-            <div className="flex justify-center mt-2.5">
-              <div className="w-px h-7 bg-gradient-to-b from-white/20 to-transparent" />
-            </div>
-          </motion.div>
-
           {/* Progress bar */}
-          <div className="absolute bottom-0 left-0 right-0 h-px z-20" style={{ backgroundColor: 'rgba(200,169,126,0.12)' }}>
-            <motion.div className="h-full" style={{ width: pW, backgroundColor: '#c8a97e' }} />
+          <div className="absolute bottom-0 left-0 right-0 h-1 z-20" style={{ backgroundColor: 'rgba(200,169,126,0.12)' }}>
+            <motion.div className="h-full" style={{ width: pW, backgroundColor: '#c8a97e', boxShadow: '0 0 10px #c8a97e' }} />
           </div>
 
         </div>
