@@ -70,18 +70,6 @@ export default function CinematicMachine() {
     { x: 200, c: '#00AEEF' }, { x: 224, c: '#86A789' },
   ]
 
-  // Track dynamic text for the pill based on scroll
-  const [phaseText, setPhaseText] = useState("Phase 01: Setup ⚙️")
-  
-  useEffect(() => {
-    const unsub = s.onChange((val) => {
-      if (val < 0.33) setPhaseText("Phase 01: Collection 🚛")
-      else if (val < 0.66) setPhaseText("Phase 02: Eco-Clean 🌿")
-      else setPhaseText("Phase 03: Delivery 📦")
-    })
-    return () => unsub()
-  }, [s])
-
   return (
     <section style={{ backgroundColor: '#0d1321' }}>
 
@@ -386,7 +374,7 @@ export default function CinematicMachine() {
                     </span>
                     <div className="ml-auto w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#c8a97e' }} />
                   </div>
-                  <p className="text-white font-semibold text-sm mb-1">Seamless Collection</p>
+                  <p className="text-white font-semibold text-sm mb-1">Seamless Collection 🚛✨</p>
                   <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
                     Book in 60 seconds. Driver arrives at exactly your chosen time — no waiting.
                   </p>
@@ -408,7 +396,7 @@ export default function CinematicMachine() {
                     </span>
                     <div className="ml-auto w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#00AEEF' }} />
                   </div>
-                  <p className="text-white font-semibold text-sm mb-1">Eco-Certified Care</p>
+                  <p className="text-white font-semibold text-sm mb-1">Eco-Certified Care 🌿♻️</p>
                   <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
                     Zero harsh chemicals. Every fabric individually assessed with biodegradable solvents.
                   </p>
@@ -427,7 +415,7 @@ export default function CinematicMachine() {
                     </div>
                     <div className="flex-1">
                       <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: '#c8a97e' }}>Step 03</p>
-                      <p className="text-white font-bold text-xs">Order Dispatched 🚚</p>
+                      <p className="text-white font-bold text-xs">Order Dispatched 🚚✅</p>
                     </div>
                     <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#00AEEF' }} />
                   </div>
@@ -453,19 +441,6 @@ export default function CinematicMachine() {
               </motion.div>
 
             </div>
-          </div>
-
-          {/* DYNAMIC TRACKING PILL */}
-          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30">
-            <motion.div 
-              className="flex items-center gap-3 px-6 py-3 rounded-full border shadow-2xl backdrop-blur-xl"
-              style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderColor: 'rgba(200,169,126,0.3)' }}
-            >
-              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#c8a97e' }} />
-              <span className="text-sm font-bold tracking-wide" style={{ color: '#fff' }}>
-                {phaseText}
-              </span>
-            </motion.div>
           </div>
 
           {/* Progress bar */}

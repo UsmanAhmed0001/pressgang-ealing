@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useSpring, useInView, MotionValue, AnimatePresence } from 'framer-motion'
+import { useRef, useState, useEffect } from 'react'
+import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence, animate, type MotionValue } from 'framer-motion'
 import { Leaf, CheckCircle, Star, ArrowRight, Truck, Shield, Clock, Phone, Sparkles, Award, MapPin, Mail, ChevronDown, Package, Calendar, Gift } from 'lucide-react'
 
 // Modular Component Imports
@@ -99,6 +99,23 @@ const ITEM_TYPES = [
    COMPONENTS
    ════════════════════════════════════════════════════════════════════════════ */
 
+/* ═══ COUNT-UP ═══ */
+function CountUp({ target, suffix = '', duration = 1.8, className = '', style = {} }:
+  { target: number; suffix?: string; duration?: number; className?: string; style?: React.CSSProperties }) {
+  const ref    = useRef<HTMLParagraphElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.5 })
+  useEffect(() => {
+    if (!inView || !ref.current) return
+    const node = ref.current
+    const ctrl = animate(0, target, {
+      duration, ease: [0.22, 1, 0.36, 1],
+      onUpdate(val) { node.textContent = Math.round(val).toLocaleString('en-GB') + suffix },
+    })
+    return ctrl.stop
+  }, [inView, target, suffix, duration])
+  return <p ref={ref} className={className} style={style}>0{suffix}</p>
+}
+
 function Ticker() {
   return (
     <div className="bg-[#1C2434] overflow-hidden py-2.5 relative z-50">
@@ -187,21 +204,23 @@ function Hero() {
 
 function StatsBar() {
   const STATS = [
-    { v: '20+', l: 'Years of Local Service', icon: Star, color: 'text-amber-500' },
-    { v: '1,000+', l: 'Garments Cleaned Daily', icon: Sparkles, color: 'text-blue-500' },
-    { v: '5,000+', l: 'Pickup & Deliveries', icon: Truck, color: 'text-green-500' },
-    { v: '100%', l: 'Fully Insured Service', icon: Shield, color: 'text-purple-500' },
+    { target: 20,   suffix: '+', label: 'Years of Local Service',  icon: Star,     color: 'text-amber-500'  },
+    { target: 1000, suffix: '+', label: 'Garments Cleaned Daily',  icon: Sparkles, color: 'text-blue-500'   },
+    { target: 5000, suffix: '+', label: 'Pickup & Deliveries',     icon: Truck,    color: 'text-green-500'  },
+    { target: 100,  suffix: '%', label: 'Fully Insured Service',   icon: Shield,   color: 'text-purple-500' },
   ]
   return (
     <section id="why-us" className="bg-white border-y border-[#E8EDF4] relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20" />
       <div className="relative max-w-6xl mx-auto px-5 py-12 sm:py-16 grid grid-cols-2 md:grid-cols-4 gap-8">
-        {STATS.map(({v, l, icon: Icon, color}, i) => (
+        {STATS.map(({ target, suffix, label: l, icon: Icon, color }, i) => (
           <motion.div key={l} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex flex-col items-center text-center group">
             <div className={`p-3 rounded-2xl bg-slate-50 mb-4 transition-transform group-hover:scale-110 group-hover:-translate-y-1`}>
               <Icon className={`w-6 h-6 ${color}`} />
             </div>
-            <p className="font-extrabold tracking-tight mb-1 text-slate-800" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}>{v}</p>
+            <CountUp target={target} suffix={suffix} duration={1.8 + i * 0.15}
+              className="font-extrabold tracking-tight mb-1 text-slate-800"
+              style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }} />
             <p className="text-slate-500 text-sm font-medium uppercase tracking-widest">{l}</p>
           </motion.div>
         ))}
@@ -258,37 +277,13 @@ function StepText({ step }: { step: typeof STEPS[0] }) {
   return (
     <div ref={ref} className="flex items-center px-5 sm:px-8 xl:px-16 py-14 sm:py-20 border-b border-[#E8EDF4] bg-white min-h-[70vh] lg:min-h-screen">
       <motion.div initial={{ opacity: 0, y: 22 }} animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }} transition={{ duration: 0.65 }} className="max-w-lg w-full">
-        <motion.div
-          className="flex items-center gap-3 mb-4"
-          initial={{ opacity: 0, x: -16 }}
-          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-          <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-black flex-shrink-0"
-            style={{ backgroundColor: step.color, boxShadow: `0 4px 14px ${step.color}55` }}>
-            {step.num}
-          </div>
-          <div className="h-px w-10 rounded-full" style={{ backgroundColor: step.color, opacity: 0.4 }} />
-          <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: step.color }}>Step {step.num}</p>
-        </motion.div>
+        <p className="text-xs font-bold tracking-[0.24em] uppercase mb-4" style={{ color: step.color }}>Step {step.num}</p>
         <h3 className="text-[#1C2434] font-bold tracking-tight mb-3" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.6rem)' }}>{step.title}</h3>
         <p className="font-semibold mb-6 text-base" style={{ color: step.color }}>{step.sub}</p>
         <p className="text-slate-500 leading-relaxed mb-8 text-base">{step.body}</p>
-        {/* Mobile photo — animates in when step enters view */}
-        <motion.div
-          className="lg:hidden mb-8 rounded-2xl overflow-hidden shadow-xl relative"
-          style={{ height: '240px' }}
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={inView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 20 }}
-          transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}>
+        <div className="lg:hidden mb-8 rounded-2xl overflow-hidden h-64 shadow-lg">
           <img src={step.img} alt={step.title} className="w-full h-full object-cover" />
-          {/* Color accent overlay matching step colour */}
-          <div className="absolute inset-x-0 bottom-0 h-16"
-            style={{ background: `linear-gradient(to top, ${step.color}44, transparent)` }} />
-          <div className="absolute bottom-3 left-4 flex items-center gap-2">
-            <CheckCircle className="w-3.5 h-3.5" style={{ color: step.color }} />
-            <span className="text-white text-xs font-semibold drop-shadow">{step.detail}</span>
-          </div>
-        </motion.div>
+        </div>
         <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-slate-50 border border-slate-100">
           <CheckCircle className="w-4 h-4" style={{ color: step.color }} />
           <span className="text-sm font-semibold text-slate-700">{step.detail}</span>
@@ -535,7 +530,7 @@ function ContactForm() {
                     <input type="tel" className={`${inputCls} pl-12`} placeholder="Contact Number*" value={form.phone} onChange={up('phone')} required />
                   </div>
                 </div>
-                <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="relative">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     <input type="date" className={`${inputCls} pl-9`} value={form.date} onChange={up('date')} required />
