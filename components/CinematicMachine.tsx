@@ -104,7 +104,7 @@ export default function CinematicMachine() {
           {/* BACKGROUND 1: Collection (Premium Fresh Towels) */}
           <motion.div className="absolute inset-0 z-0" style={{ opacity: bg1Op }}>
             <motion.img
-              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=1600&q=90&fit=crop"
               alt="Collection" className="w-full h-full object-cover" style={{ scale: bgKB }} />
             <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
           </motion.div>
@@ -112,7 +112,7 @@ export default function CinematicMachine() {
           {/* BACKGROUND 2: Eco-Clean (Sleek Machine Macro) */}
           <motion.div className="absolute inset-0 z-0" style={{ opacity: bg2Op }}>
             <motion.img
-              src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=1600&auto=format&fit=crop"
+              src="https://images.pexels.com/photos/7282381/pexels-photo-7282381.jpeg?auto=compress&cs=tinysrgb&w=1600"
               alt="Eco Clean" className="w-full h-full object-cover" style={{ scale: bgKB }} />
             <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
           </motion.div>
@@ -120,7 +120,7 @@ export default function CinematicMachine() {
           {/* BACKGROUND 3: Delivery (Pristine Suits on Rack) */}
           <motion.div className="absolute inset-0 z-0" style={{ opacity: bg3Op }}>
             <motion.img
-              src="https://images.unsplash.com/photo-1593030761757-71fae4630bd2?q=80&w=1600&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=90&fit=crop"
               alt="Delivery" className="w-full h-full object-cover" style={{ scale: bgKB }} />
             <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,19,33,0.85)' }} />
           </motion.div>
@@ -365,6 +365,95 @@ export default function CinematicMachine() {
               </div>
             </div>
           </motion.div>
+
+
+          {/* ════ MOBILE PHASE CARDS — shown below machine, lg:hidden ════ */}
+          <div className="absolute bottom-16 left-0 right-0 px-4 lg:hidden z-20">
+            <div className="relative" style={{ height: '130px' }}>
+
+              {/* Phase 1 — Collection */}
+              <motion.div style={{ opacity: c1Op, y: c1Y }}
+                className="absolute inset-0">
+                <div className="rounded-2xl p-4"
+                  style={{ background: 'rgba(13,19,33,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(200,169,126,0.28)', boxShadow: '0 4px 24px rgba(0,0,0,0.35)' }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: 'rgba(200,169,126,0.16)', border: '1px solid rgba(200,169,126,0.28)' }}>
+                      <Truck className="w-3.5 h-3.5" style={{ color: '#c8a97e' }} />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: '#c8a97e' }}>
+                      Step 01 · Collection
+                    </span>
+                    <div className="ml-auto w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#c8a97e' }} />
+                  </div>
+                  <p className="text-white font-semibold text-sm mb-1">Seamless Collection</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Book in 60 seconds. Driver arrives at exactly your chosen time — no waiting.
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Phase 2 — Eco Care */}
+              <motion.div style={{ opacity: c2Op, y: c2Y }}
+                className="absolute inset-0">
+                <div className="rounded-2xl p-4"
+                  style={{ background: 'rgba(13,19,33,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(0,174,239,0.28)', boxShadow: '0 4px 24px rgba(0,0,0,0.35)' }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: 'rgba(0,174,239,0.14)', border: '1px solid rgba(0,174,239,0.28)' }}>
+                      <Leaf className="w-3.5 h-3.5" style={{ color: '#00AEEF' }} />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: '#00AEEF' }}>
+                      Step 02 · Eco Care
+                    </span>
+                    <div className="ml-auto w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#00AEEF' }} />
+                  </div>
+                  <p className="text-white font-semibold text-sm mb-1">Eco-Certified Care</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Zero harsh chemicals. Every fabric individually assessed with biodegradable solvents.
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Phase 3 — Order Dispatched */}
+              <motion.div style={{ opacity: wOp }}
+                className="absolute inset-0">
+                <div className="rounded-2xl p-4"
+                  style={{ background: 'rgba(13,19,33,0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(200,169,126,0.30)', boxShadow: '0 0 24px rgba(200,169,126,0.12)' }}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: 'rgba(0,174,239,0.14)', border: '1px solid rgba(0,174,239,0.28)' }}>
+                      <Truck className="w-3.5 h-3.5" style={{ color: '#00AEEF' }} />
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: '#c8a97e' }}>Step 03</p>
+                      <p className="text-white font-bold text-xs">Order Dispatched 🚚</p>
+                    </div>
+                    <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#00AEEF' }} />
+                  </div>
+                  {/* Compact progress */}
+                  <div className="h-1 rounded-full mb-2 overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.10)' }}>
+                    <motion.div className="h-full rounded-full"
+                      style={{ background: 'linear-gradient(90deg,#c8a97e,#00AEEF)' }}
+                      initial={{ width: '0%' }} animate={{ width: '90%' }}
+                      transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} />
+                  </div>
+                  <div className="flex justify-between mb-3">
+                    {['Collected ✓', 'Cleaned ✓', 'Dispatched ✓', 'Delivered'].map((st, i) => (
+                      <span key={st} className="text-[8px] font-semibold"
+                        style={{ color: i < 3 ? '#c8a97e' : 'rgba(255,255,255,0.25)' }}>{st}</span>
+                    ))}
+                  </div>
+                  <a href="/#contact"
+                    className="w-full flex items-center justify-center gap-2 font-black py-2.5 rounded-xl text-xs pointer-events-auto"
+                    style={{ backgroundColor: '#c8a97e', color: '#0d1321' }}>
+                    Book Your Collection <ArrowRight className="w-3 h-3" />
+                  </a>
+                </div>
+              </motion.div>
+
+            </div>
+          </div>
 
           {/* DYNAMIC TRACKING PILL */}
           <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30">

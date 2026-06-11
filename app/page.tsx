@@ -258,13 +258,37 @@ function StepText({ step }: { step: typeof STEPS[0] }) {
   return (
     <div ref={ref} className="flex items-center px-5 sm:px-8 xl:px-16 py-14 sm:py-20 border-b border-[#E8EDF4] bg-white min-h-[70vh] lg:min-h-screen">
       <motion.div initial={{ opacity: 0, y: 22 }} animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }} transition={{ duration: 0.65 }} className="max-w-lg w-full">
-        <p className="text-xs font-bold tracking-[0.24em] uppercase mb-4" style={{ color: step.color }}>Step {step.num}</p>
+        <motion.div
+          className="flex items-center gap-3 mb-4"
+          initial={{ opacity: 0, x: -16 }}
+          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-black flex-shrink-0"
+            style={{ backgroundColor: step.color, boxShadow: `0 4px 14px ${step.color}55` }}>
+            {step.num}
+          </div>
+          <div className="h-px w-10 rounded-full" style={{ backgroundColor: step.color, opacity: 0.4 }} />
+          <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: step.color }}>Step {step.num}</p>
+        </motion.div>
         <h3 className="text-[#1C2434] font-bold tracking-tight mb-3" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.6rem)' }}>{step.title}</h3>
         <p className="font-semibold mb-6 text-base" style={{ color: step.color }}>{step.sub}</p>
         <p className="text-slate-500 leading-relaxed mb-8 text-base">{step.body}</p>
-        <div className="lg:hidden mb-8 rounded-2xl overflow-hidden h-64 shadow-lg">
+        {/* Mobile photo — animates in when step enters view */}
+        <motion.div
+          className="lg:hidden mb-8 rounded-2xl overflow-hidden shadow-xl relative"
+          style={{ height: '240px' }}
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          animate={inView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 20 }}
+          transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}>
           <img src={step.img} alt={step.title} className="w-full h-full object-cover" />
-        </div>
+          {/* Color accent overlay matching step colour */}
+          <div className="absolute inset-x-0 bottom-0 h-16"
+            style={{ background: `linear-gradient(to top, ${step.color}44, transparent)` }} />
+          <div className="absolute bottom-3 left-4 flex items-center gap-2">
+            <CheckCircle className="w-3.5 h-3.5" style={{ color: step.color }} />
+            <span className="text-white text-xs font-semibold drop-shadow">{step.detail}</span>
+          </div>
+        </motion.div>
         <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-slate-50 border border-slate-100">
           <CheckCircle className="w-4 h-4" style={{ color: step.color }} />
           <span className="text-sm font-semibold text-slate-700">{step.detail}</span>
